@@ -1,34 +1,40 @@
-# Black Hole merger reconstruction pipeline
+# Black Hole Merger Reconstruction
 
-## Why I built it this way
+When two black holes merge, the new one can merge again. This project simulates chains of repeated mergers, then works backward from the final signal to estimate what the original black holes were like.
 
-Every stage of this pipeline involved real scientific reasoning:
+> **Work in progress.** This is an earlier snapshot of ongoing research. A cleaned-up version is coming.
 
-- **Population generation** uses a custom mass-ratio-dependent pairing function and a tapered power-law mass distribution, rather than uniform or naive sampling, because real astrophysical populations aren't uniform; using unrealistic input distributions would make every downstream result meaningless before the inference step even begins.
-- **Bayesian nested sampling** is used for reconstruction specifically because the goal is a full posterior distribution with proper uncertainty quantification, so I can report *how confident* the recovery is, not just what it recovered.
-- **Validation is a first-class pipeline stage** — I built a systematic accuracy-tracking layer (calibration/PP plots, true-vs-recovered comparisons).
+## How it works
 
-## What I found
+1. **Simulate a family tree.** Start with 300 black holes and merge them generation by generation. A black hole leaves the simulation if the merger kicks it out of its cluster.
+2. **Simulate the signal.** Estimate how precisely future detectors could measure the final merger.
+3. **Work backward.** Use Bayesian nested sampling to infer the masses and spins of the parents, with uncertainty.
+4. **Check the answer.** The true values are known because the data is simulated, so every estimate can be compared with the truth.
 
-Running this pipeline at scale surfaced a genuine, non-obvious result: there's a **tension between mass recovery and spin recovery**, driven by a parameter called `chi_eff` (effective spin). Cases with near-zero effective spin recover mass very accurately but spin poorly; cases with larger spin recover spin better but mass worse. This reflects a real, known degeneracy in how these two parameters imprint on the gravitational wave signal. Catching and correctly interpreting this (rather than assuming something was broken) was one of the more useful outcomes of building out the validation layer.
+![True and recovered mass](https://github.com/user-attachments/assets/0bcd0a8d-bfae-4631-9330-e69f7806bd55)
 
-## Pipeline stages
+## Where to look
 
-1. **Merger tree generation** — builds synthetic, multi-generation black hole merger populations using physically-motivated mass and pairing distributions
-2. **Signal simulation** — simulates the gravitational wave detection process for each merger event
-3. **Bayesian reconstruction** — uses nested sampling to infer the parameters of the merger from the simulated signal, with full posterior uncertainty
-4. **Validation** — compares recovered parameters against known ground truth across many runs, using calibration diagnostics to quantify reliability
+| File | What it does |
+|---|---|
+| `start_finish.ipynb` | The full pipeline with plots, step by step |
+| `start_finish_full.py` | The same pipeline as one script |
+| `Packages/functions2.py` | Builds the merger family trees |
+| `Packages/ancestral.py` | Infers the parents from the final black hole |
 
-## Tech stack
+## Setup
 
-- **Python** (numpy, pandas)
-- **Bayesian inference / nested sampling** (`dynesty`, `bilby`,`GWFish`)
-- **Statistical validation** — calibration (PP) plots, credible-interval coverage tracking
+```bash
+pip install numpy scipy pandas matplotlib seaborn tqdm p_tqdm scikit-learn bilby dynesty lalsuite precession
+pip install git+https://github.com/janosch314/GWFish.git
+```
 
-## Results
+Change `base_dir` at the top of `start_finish_full.py` to your own folder before running it.
 
-<img width="400" height="400" alt="true_vs_recovered_m1" src="https://github.com/user-attachments/assets/0bcd0a8d-bfae-4631-9330-e69f7806bd55" />
+## Credit
+
+This is joint work with my graduate supervisor, Viviana Caceres, in B.S. Sathyaprakash's group at Penn State. It builds on the group's existing genealogy code, which we modified. Viviana wrote the original merger functions, and we developed the pipeline together. The signal step uses [GWFish](https://github.com/janosch314/GWFish).
 
 ## Contact
 
-Santiago Berumen — [santiagoberumen65@gmail.com]
+Santiago Berumen, santiagoberumen65@gmail.com
