@@ -33,7 +33,11 @@ Change `base_dir` at the top of `start_finish_full.py` to your own folder before
 
 ## Credit
 
-This is joint work with my graduate supervisor, Viviana Caceres, in B.S. Sathyaprakash's group at Penn State. It builds on the group's existing genealogy code, which we modified. Viviana wrote the original merger functions, and we developed the pipeline together. The signal step uses [GWFish](https://github.com/janosch314/GWFish).
+**Lead author: Santiago Berumen.** I built the pipeline end to end: pairing the black holes, the merger kicks and escapes, the detector step and the analysis.
+
+Viviana Caceres wrote the first version of the merger functions, sped up the parent inference step and reviewed the code. The parent inference started from the group's existing genealogy code. This work is part of B.S. Sathyaprakash's group at Penn State, and a paper is in preparation.
+
+The signal step uses [GWFish](https://github.com/janosch314/GWFish).
 
 ## Contact
 
