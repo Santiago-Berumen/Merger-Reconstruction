@@ -35,7 +35,7 @@ Change `base_dir` at the top of `start_finish_full.py` to your own folder before
 
 **Lead author: Santiago Berumen.** I built the pipeline end to end: pairing the black holes, the merger kicks and escapes, the detector step and the analysis.
 
-Viviana Caceres wrote the first version of the merger functions, sped up the parent inference step and reviewed the code. The parent inference started from the group's existing genealogy code. This work is part of B.S. Sathyaprakash's group at Penn State, and a paper is in preparation.
+Viviana Caceres wrote the first version of the merger functions, sped up the parent inference step and reviewed the code. The parent inference is a modified version of `ancestral`, from [Mahapatra et al. (2024)](https://arxiv.org/abs/2406.06390). This work is part of B.S. Sathyaprakash's group at Penn State, and a paper is in preparation.
 
 The signal step uses [GWFish](https://github.com/janosch314/GWFish).
 
