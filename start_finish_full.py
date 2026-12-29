@@ -1,5 +1,5 @@
 # change this to your directory!
-base_dir = "/Users/vivianacaceres/santiago/hierarchical-merger-efficiency/branches"
+base_dir = "."
 
 import warnings
 warnings.filterwarnings("ignore", "Wswiglal-redir-stdio")
