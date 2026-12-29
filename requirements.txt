@@ -1,0 +1,17 @@
+numpy>=2,<2.4
+scipy
+pandas
+matplotlib
+h5py
+scikit-learn
+tqdm
+p_tqdm
+torch
+astropy
+sympy
+bilby
+dynesty
+lalsuite
+gwModels
+ipywidgets
+nflows
