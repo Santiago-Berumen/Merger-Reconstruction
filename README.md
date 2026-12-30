@@ -1,14 +1,14 @@
 # Black Hole Merger Reconstruction
 
-When two black holes merge, the new one can merge again. This project simulates chains of repeated mergers, then works backward from the final signal to estimate what the original black holes were like.
+When two black holes merge, the remnant can merge again in chains; these mergers are called hierarchical mergers. This project simulates chains of hierarchical mergers, then works backward from the final signal to estimate what the original black holes were like as seen by different detector networks.
 
 > **Work in progress.** This is an earlier snapshot of ongoing research. A cleaned-up version is coming, and results will follow with the paper.
 
 ## Why it matters
 
-Some black holes seen by LIGO, Virgo and KAGRA are heavier than a collapsing star is expected to make, and they spin faster too. One explanation is that they were built up by earlier mergers. If we can work out what a black hole's parents were like, we learn about the kind of place it formed in.
+Some black holes seen by LIGO, Virgo and KAGRA are heavier than a collapsing star is expected to make, and they spin faster too. One explanation is that they were built up by earlier mergers. If we can work out what a black hole's parents were like, we learn about the kind of place it formed in. However, LIGO is sensitive to a frequency that is effective for black hole mergers of masses in the range of ~5-100 $M_\odot$, yet hierarchical mergers can reach masses heavier than that range. We therefore wish to test the potential capabilities of proposed next-generation gravitational wave detectors.
 
-The catch is that for a real event, nobody knows the true parents, so there is no way to check the answer. That is why this project uses simulations: the truth is known, so the method can be tested.
+The catch is that for a real event, nobody knows the true parents, so there is no way to check the answer. That is why this project uses simulated mergers: the truth is known, so the method can be tested.
 
 ## How it works
 
